@@ -1,14 +1,23 @@
 # Programmatic Vulnerability Remediations – Linux (Ubuntu 24.04)
 
+## Scan 2 – Before Fix (template scan, Sun 29 Nov 2026 21:21 UTC)
+
+**0 Critical, 6 High, 7 Medium, 2 Low, 74 Info — 89 total.**
+Template: `CYBER RANGE___Linux Ubuntu 24 - Vulnerabilities + DISA STIG` (authenticated scan).
+Note: Tenable rated Log4Shell plugin 155999 **High**, not Critical — call it High in this README.
+
 ## Remediations Table
 
 | Tenable PluginID | CVE | Description | Language | Link |
 |---|---|---|---|---|
-| 155999 / 156327 / 306549 / 156057 / 156183 / 282519 / 306550 / 327598 | CVE-2021-44228 (Log4Shell) + others | Apache Log4j 2.14.1 (8 findings) - Remove Vulnerable JAR | Bash | [View Remediation](#1-apache-log4j-log4shell---remove-vulnerable-jar) |
-| 194474 / 201043 / 327000 | See USN-6756-1, USN-6852-1, USN-8543-1 | Ubuntu less & Wget Vulnerabilities - Upgrade Packages | Bash | [View Remediation](#2-less--wget-vulnerabilities---upgrade-packages) |
+| 155999 / 156327 / 156057 / 156183 / 282519 / 306549 / 306550 / 327598 | CVE-2021-44228, CVE-2021-44832, CVE-2021-45046, CVE-2021-45105, CVE-2025-68161, CVE-2026-34480, CVE-2026-34477, CVE-2026-49844 | Apache Log4j 2.14.1 (8 findings) - Remove Vulnerable JAR | Bash | [View Remediation](#1-apache-log4j-log4shell---remove-vulnerable-jar) |
+| 194474 | CVE-2024-32487 (USN-6756-1, CVSS 8.6) | less vulnerability - Upgrade Package | Bash | [View Remediation](#2-less--wget-vulnerabilities---upgrade-packages) |
+| 201043 | CVE-2024-38428 (USN-6852-1) | Wget vulnerability - Upgrade Package | Bash | [View Remediation](#2-less--wget-vulnerabilities---upgrade-packages) |
+| 327000 | CVE-2026-58469, CVE-2026-58470, CVE-2026-58471, CVE-2026-58472 (USN-8543-1) | Wget vulnerabilities - Upgrade Package | Bash | [View Remediation](#2-less--wget-vulnerabilities---upgrade-packages) |
 | 10079 | N/A | Anonymous FTP Enabled - Disable Anonymous Login | Bash | [View Remediation](#3-anonymous-ftp---disable) |
 | 57608 | N/A | SMB Signing Not Required + SMBv1 Enabled - Enforce Signing & Block SMBv1 | Bash | [View Remediation](#4-smbv1--smb-signing---block-smbv1-and-require-signing) |
-| N/A (DISA STIG) | N/A | STIG UBTU-24-300022 / 700120 / 100400 - X11 Forwarding, /var/log Permissions, auditd | Bash | [View Remediation](#5-disa-stig-checks---x11-varlog-auditd) |
+| 34324 | N/A | FTP Supports Cleartext Authentication - Remove vsftpd | Bash | [View Remediation](#5-ftp-cleartext-authentication---remove-vsftpd) |
+| N/A (DISA STIG) | N/A | STIG UBTU-24-300022 / 700120 / 100400 - X11 Forwarding, /var/log Permissions, auditd | Bash | [View Remediation](#6-disa-stig-checks---x11-varlog-auditd) |
 
 ---
 
@@ -87,7 +96,25 @@ It should return **server min protocol = SMB2_10** and **server signing = mandat
 
 ---
 
-### 5. DISA STIG Checks - X11, /var/log, auditd
+### 5. FTP Cleartext Authentication - Remove vsftpd
+
+Bash script: [remediate-ftp-cleartext.sh](https://github.com/Amine-M07/tenable-linux-vuln-remediation/blob/main/remediate-ftp-cleartext.sh)
+
+Run in the **terminal** (run this AFTER #3):
+```bash
+wget https://raw.githubusercontent.com/Amine-M07/tenable-linux-vuln-remediation/refs/heads/main/remediate-ftp-cleartext.sh && chmod +x ./remediate-ftp-cleartext.sh && sudo ./remediate-ftp-cleartext.sh
+```
+
+Verify with:
+```bash
+sudo ss -tulpn | grep ":21 "
+```
+
+It should return **nothing** (port 21 closed).
+
+---
+
+### 6. DISA STIG Checks - X11, /var/log, auditd
 
 Bash script: [remediate-stig-checks.sh](https://github.com/Amine-M07/tenable-linux-vuln-remediation/blob/main/remediate-stig-checks.sh)
 
