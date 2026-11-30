@@ -4,7 +4,7 @@
 
 **0 Critical, 6 High, 7 Medium, 2 Low, 74 Info — 89 total.**
 Template: `CYBER RANGE___Linux Ubuntu 24 - Vulnerabilities + DISA STIG` (authenticated scan).
-Note: Tenable rated Log4Shell plugin 155999 **High**, not Critical — call it High in this README.
+Note: Tenable rated Log4Shell (plugin 155999) as **High** in this scan.
 
 ## Remediations Table
 
